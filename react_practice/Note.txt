@@ -1,0 +1,86 @@
+import React, { useEffect, useState } from 'react'
+import Card from './component/Card'
+import axios from 'axios'
+import App2 from './component/App2';
+import { Route } from 'react-router-dom'
+import Home from './component/Home'
+import About from './component/About'
+
+
+const App = () => {
+
+  const [data, setData] = useState([]);
+
+  const getData = async () => {
+    const response = await axios.get('https://picsum.photos/v2/list');
+    console.log(response);
+
+    setData(response.data);
+
+    console.log(data);
+  }
+
+  useEffect(() => {
+    getData();
+  }, [])
+
+
+  const users = [
+    {
+      "name": "Amit Sharma",
+      "city": "Mumbai",
+      "age": 28
+    },
+    {
+      "name": "Priya Verma",
+      "city": "Delhi",
+      "age": 25
+    },
+    {
+      "name": "Rahul Singh",
+      "city": "Bangalore",
+      "age": 30
+    },
+    {
+      "name": "Sneha Nair",
+      "city": "Chennai",
+      "age": 27
+    },
+    {
+      "name": "Vikram Rao",
+      "city": "Hyderabad",
+      "age": 32
+    }
+  ]
+
+  // users.forEach( function(ele){
+  //   console.log(ele);
+  // })
+
+  return (
+    <>
+      <div className='mr-2 p-6'>
+        {users.map((ele, id) => {
+          return <Card key={id} name={ele.name} age={ele.age} city={ele.city} />
+        })}
+      </div>
+
+
+      <button className='text-amber-50 border-amber-50 bg-amber-500 p-5 m-2' onClick={getData}>Get Data</button>
+      <div className='bg-amber-100 '>
+        {data.map((ele, idx) => {
+          return <div className='h-80 flex items-center justify-center w-full px-5 py-7 bg-amber-100' key={idx}>
+            <img className='h-80' src={ele.download_url} alt="" />
+          </div>
+        })}
+      </div>
+
+
+    </>
+
+  )
+}
+
+export default App
+
+
